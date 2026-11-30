@@ -302,7 +302,7 @@ Required plots: duplicate/missing outcomes by strategy and scenario, LLM calls p
 - Protected API uniqueness, concurrent calls, and conflicting payloads are verified.
 - Raw results include configurations, seeds, dependency versions, and model settings.
 - Real-model runs have Langfuse traces keyed by `event_id`, and those traces are not an input to recovery.
-- Report contains actual findings, limitations, negative results, and reproduction commands.
+- Report contains actual findings, limitations, negative results, reproduction commands, and an AI-use acknowledgement.
 
 These are outcomes to verify, not assumptions about results.
 
@@ -316,7 +316,7 @@ These are outcomes to verify, not assumptions about results.
 | 7–8 | Ledger, strategy C, crash and lost-response recovery |
 | 9–10 | Experiment runner, mock matrix, strategy D if feasible |
 | 11–12 | Limited real-model runs with Langfuse traces, analysis, plots, failure inspection |
-| 13–14 | Research report, README, reproducibility check, short demo |
+| 13–14 | Research report with AI acknowledgement, README, reproducibility check, short demo |
 
 If time is limited, preserve A/B/C, duplicate publication, post-ticket crash, and a small real-model subset. Defer extra retrieval features and multiple consumers first.
 
@@ -364,6 +364,43 @@ Target 5–8 pages plus references and appendix:
 5. Results and ablation analysis.
 6. Failure cases, AI decision drift, and cost tradeoffs.
 7. Threats to validity and follow-up work.
+8. AI acknowledgement, following the rules below.
+
+Check the application or venue instructions before drafting the statement. Some universities require declaring any AI use in application materials, including research proposals and writing samples.
+
+### Spelling and grammar
+
+Disclosing a basic spelling or grammar check is optional under most journal policies. For a PhD application, include one short sentence anyway. It costs nothing, shows integrity, and removes doubt if an AI-text detector flags the writing.
+
+> Generative AI (ChatGPT) was used only for spelling and grammar correction. All ideas, analysis, and text are the author's own.
+
+Name the tool actually used. Keep this sentence only when AI was limited to spelling and grammar. Ideas, analysis, and prose stay the author's.
+
+### Figures
+
+| Figure type | Requirement |
+|---|---|
+| Results and data plots (charts, tables, metrics) | Produce them from project code and data (matplotlib, or ggplot2 if R is used). An AI-generated results figure is a research-integrity failure. |
+| Architecture or method diagrams (agent pipeline, system design) | Draw them in draw.io, Excalidraw, TikZ, or Mermaid. AI may help write Mermaid or TikZ source; the author designs the content. |
+| Decorative or illustrative images | Omit them. They look unprofessional in academic writing. |
+
+If an AI image is used despite the rule above, label the caption `Generated with …` and mention that image in the AI statement.
+
+Result plots live in `report/figures/` and are regenerated from `experiments/` scripts. The architecture diagram in the report is authored, and its source (Mermaid, TikZ, or the drawing file) stays in the repository.
+
+### AI-assisted implementation
+
+Using AI to write code is part of the research process, so declare it. In the AI-agents field, the disclosure is a strength when it shows judgement:
+
+- Separate authorship from assistance: the author designed the agent architecture, experiments, and evaluation; implementation was AI-assisted.
+- State how the generated code was checked: tests, manual review, and reproducible results.
+- Publish the code on GitHub with a README and pinned dependencies (`pyproject.toml`, or `requirements.txt` / `renv.lock` if those are what the project uses). Reviewers need to see that it runs.
+- The author must be able to explain every part. Interviewers will ask why a piece was implemented a given way and what happens under a change. Being unable to explain the code is the risk; the AI use is the disclosure.
+- Treat AI-assisted coding as part of the method. Where it helped and where it failed is itself a valid observation in this study.
+
+> Code was developed with AI assistance (Claude Code / GitHub Copilot). The author designed the system architecture, experiments, and evaluation; all generated code was reviewed, tested, and validated by the author. Source code is available at [GitHub URL].
+
+Replace the tool names and URL with the ones used. Suggested repository: `kafka-replay-safe-agent`.
 
 ## 18. Budget and limitations
 
