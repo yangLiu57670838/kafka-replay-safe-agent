@@ -89,6 +89,16 @@ flowchart TD
 
 Strategy A does none of this, so the second delivery can create a second ticket. That is the failure the study measures. Strategies B and C use the ledger. Strategies C and D use the idempotent ticket call.
 
+## Retries
+
+The model classifies the request, selects a policy, and fills the ticket arguments. The workflow then calls the ticket API. That call is one step in code. The model does not read the HTTP result, and it does not choose a second tool call.
+
+The API answers the workflow with a status code. HTTP 201 creates one ticket. HTTP 200 returns the ticket already stored for that action key. HTTP 409 records a conflicting payload. A missing response is not proof that creation failed. Those outcomes stay in the workflow and the ledger. The response body is not a prompt that tells the model to fix an argument and call the tool again.
+
+A transient failure, such as a dropped connection, is retried by the workflow up to a fixed bound. The count lives in that process for the current delivery. When validation fails or the bound is used up, the ledger status is `failed`, and the request is not counted as a successful completion. The workflow does not send the model a stop message, and it does not keep a gate whose job is to tell the model that retries are disabled. There is no open tool loop for that gate to interrupt.
+
+The retry this study measures is the Kafka redelivery. After a crash, the same consumer group returns the record. The ledger and the unique action key make that second pass safe. The experiment controller records which scripted crashes have already fired, so a restart does not crash in a loop.
+
 ## What this study tests
 
 The study measures how recovery strategies change duplicate tickets, missing work, repeated model calls, and latency when that record comes back.
